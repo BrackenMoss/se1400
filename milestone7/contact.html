@@ -23,7 +23,78 @@
         </section>
     </nav>
     <main>
-        <form></form>
+        <section class="box span2" id="contact">
+            <h3>Reach Out to Me!</h3>
+            <form action="/contact" method="post">
+              <fieldset>
+                <legend>
+                  Personal Information
+                </legend>
+                <div class="form-group">
+                  <label for="first-name">
+                    First Name
+                  </label>
+                  <input type=text id=first-name name=first-name autocomplete=given-name required aria-describedby="name-hint">
+                  <p id="name-hint" class="field-hint" hidden>Enter your name as it appears on your government-issued ID.</p>
+                </div>
+                <div class="form-group">
+                  <label for=last-name>
+                    Last Name
+                  </label>
+                  <input type=text id=last-name name=last-name autocomplete=family-name required aria-describedby="name-hint">
+                </div>
+                <div>
+                <label for=email>
+                    Email Address
+                </label>
+                <input type=email id=email name=email autocomplete=email placeholder=you@example.com required>
+                </div>
+                <div>
+                <label for=phone>
+                  Phone Number
+                </label>
+                <input type=tel id=phone name=phone autocomplet=tel placeholder=555-555-5555 pattern=[0-9]{3}-[0-9]{3}-[0-9]{4} title=format=555-555-5555 required>
+                </div>
+              </fieldset>
+              <fieldset class=form-group>
+              <div class=form-group>
+                <label attribute=referral>How did you hear about the website?</label>
+                <input type="text" id="referral" name="referral" placeholder="Start typing or choose an option..." list="referal-options">
+                <datalist id="referal-options">
+                  <option value="Me"></option>
+                  <option value="Social Media"></option>
+                  <option value="Friend or Family"></option>
+                  <option value="Online Search"></option>
+                </datalist>
+              </div>
+              </fieldset>
+              <fieldset >
+                <legend>
+                  Why are you reaching out to me?
+                </legend>
+                <label>
+                  <input type="checkbox" value="job" name="interests"> Job Opportunity
+                </label>
+                <label>
+                  <input type="checkbox" name="interests" value="internships"> Internship
+                </label>
+                <label>
+                  <input type="checkbox" name="interests" value="personality"> My Amazing Personality
+                </label>
+                <label>
+                  <input type="checkbox" name="interests" value="friendship"> Wanting a New Friend
+                </label>
+                <label>
+                  <input type="checkbox" name="interests" value="other" id="other-toggle"> Other
+                  <input type="text" name="other" class="other-textbox" placeholder="Enter your reason here">
+                </label>
+              </fieldset>
+              </div>
+               <button type="submit">
+                Submit Application
+              </button>
+            </form>
+        </section>
     </main>
     <footer>
         <p>

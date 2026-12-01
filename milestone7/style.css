@@ -3,7 +3,8 @@
     --backgound-grey: #D9D9D9;
 }
 body {
-    height:1600px;
+    min-height: 1076px;
+    max-height:1600px;
     background-color: rgba(white);
     display:grid;
     grid-template-columns: minmax(0px,1fr)repeat(6,minmax(0,175px))minmax(0px,1fr);
@@ -50,7 +51,6 @@ nav {
 nav a {
     background-color: rgba(3, 62, 102, 0.85);
     display:flex;
-    grid-column: 1 /-1;
     padding: 16px clamp(100px,43vw,420px);
     border-style: solid;
     border-color: #273944;
@@ -65,8 +65,11 @@ nav a:hover {
 }
 .navigation {
     position: absolute;
-    top:96px;
+    top:94px;
     visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
 }
 .navigation a:link {
     color:#D9D9D9;
@@ -89,11 +92,12 @@ main {
     grid-template-rows: autofill;
     align-items: center;
     justify-items: center;
+    min-height: 1076px;
 }
 .box {
     background-color: #001B2C;
     color:white;
-    width: 300px;
+    width: clamp(200px,50%,453px);
 }
 .box h3 {
     background-color: #576771;
@@ -115,20 +119,107 @@ footer {
     align-items: center;
     justify-content: center;
 }
+.other-textbox {
+    visibility: hidden;
+}
 .shown {
     visibility: visible;
+}
+.hidden {
+    visibility: hidden;
+}
+/* Forms */
+form {
+  display: flex ;
+  flex-direction: column ;
+  gap: 1.5rem ;
+}
+.form-group {
+  display: flex ;
+  flex-direction: column ;
+  gap: 0.25rem;
+}
+fieldset {
+  border: 1px solid grey ;
+  border-radius: 0.25rem ;
+  padding: 1rem 1.5rem ;
+  display: flex ;
+  flex-direction: column ;
+  gap: 1rem ;
+}
+legend {
+  font-weight: bold ;
+  color: white ;
+  padding: 0 0.5rem ;
+  font-size: 1.05rem ;
+}
+form label {
+  font-weight: 600 ;
+  font-size: 0.9rem ;
+  color: white;
+}
+.field-hint {
+  font-size: 0.85rem ;
+  color: white ;
+  margin: 0 ;
+}
+input:not([type="radio"]):not([type="checkbox"]), select, textarea {
+  padding: 0.5rem 0.75rem ;
+  border: 2px solid grey ;
+  border-radius: 0.25rem ;
+  font-family: inherit ;
+  font-size: 1rem ;
+  width: 90% ;
+}
+textarea {
+  resize: vertical ;
+}
+button[type="submit"] {
+  background-color: grey ;
+  color: white ;
+  border: none ;
+  padding: 0.75rem 2rem ;
+  font-size: 1rem ;
+font-weight: bold ;
+border-radius: 0.25rem ;
+cursor: pointer ;
+align-self: flex-start ;
+}
+button[type="submit"]:hover {
+  background-color: #8B1518;
+}
+input:not([type="radio"]):not([type="checkbox"]):focus, select:focus, textarea:focus{
+outline: 2px solid; 
+outline-offset: 1px ;
+border-color: teal;
+}
+input:required:not([type="radio"]):not([type="checkbox"]), select:required, textarea:required {
+  border-left: 3px solid teal ;
+}
+input:user-invalid, extarea:user-invalid {
+  border-color: red;
+  background-color: #fff5f5 ;
+}
+input:valid:not(:placeholder-shown):not([type="radio"]):not([type="checkbox"]) {
+  border-color: #2d8a4e ;
+  
+}
+.span2 {
+  grid-column-start: 1 ;
+  grid-column-end: -1;
 }
 
 @media (min-width: 768px) {
    
 main {
 grid-area: 2 / 2 / 2 / -2;
+margin-top:200px;
 }
 nav {
     grid-column: 2 /-2;
 }
 .box {
-    width: 456px;
+    width: clamp(453px,50%,800px);
 }
 
 }
@@ -136,8 +227,11 @@ nav {
 @media (min-width: 992px) {
 nav a {
     background-color: transparent;
-    display:flex;
     padding: 16px 40px;
+}
+.navigation {
+    flex-direction: row;
+    justify-content: space-around;
 }
 img {
     max-width: 100%;
@@ -175,7 +269,6 @@ img {
     }
     .navigation {
     visibility: visible;
-    display:flex;
     position: relative;
     top:0;
 }
